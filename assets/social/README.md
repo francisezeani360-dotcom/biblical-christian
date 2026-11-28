@@ -15,3 +15,5 @@ After the image commit reaches GitHub, the **Sync article social previews** work
 The existing repentance image has a filename alias configured in `scripts/sync-social-previews.mjs`.
 
 The three article previews already maintained separately (Authority of Scripture, Can Miracles Really Happen?, and What the Bible Says About Tongues) are intentionally excluded from automatic replacement.
+
+The automated workflow also clears stale image-preview tags from all other article pages before applying previews for uploaded matching images.

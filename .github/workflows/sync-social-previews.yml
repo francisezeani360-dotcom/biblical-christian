@@ -1,0 +1,40 @@
+name: Sync article social previews
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/social/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-preview-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Match uploaded images to articles
+        run: node scripts/sync-social-previews.mjs
+      - name: Commit metadata updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles/*.html
+          if git diff --cached --quiet; then
+            echo "No article metadata changes needed."
+          else
+            git commit -m "Sync article social previews from assets/social"
+            git push
+          fi

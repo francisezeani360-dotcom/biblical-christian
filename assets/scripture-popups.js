@@ -91,7 +91,22 @@ function linkReferences(root){
   frag.append(document.createTextNode(value.slice(last)));node.parentNode.replaceChild(frag,node);
  });
 }
-function init(){if(!document.body)return;window.__scripturePopup=makeModal();linkReferences(document.body)}
+function init(){
+ if(!document.body)return;
+ window.__scripturePopup=makeModal();
+ window.openScripturePassage=openPassage;
+ linkReferences(document.body);
+ document.addEventListener('click',event=>{
+  const anchor=event.target.closest('a[data-verse],a[href="#"]');
+  if(!anchor)return;
+  const ref=(anchor.getAttribute('data-verse')||anchor.textContent||'').trim();
+  if(!ref)return;
+  if(anchor.hasAttribute('data-verse')||new RegExp('^'+book+'\\\\s+\\\\d','i').test(ref)){
+   event.preventDefault();
+   openPassage(ref);
+  }
+ });
+}
 const structuredData=document.createElement('script');structuredData.src='/assets/structured-data.js';structuredData.defer=true;document.head.appendChild(structuredData);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

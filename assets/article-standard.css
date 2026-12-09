@@ -27,11 +27,12 @@ main img{max-width:100%;height:auto}
 main .refs{border-top:1px solid var(--article-line);margin-top:52px;padding-top:22px}
 main .refs li{font:14px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:8px 0}
 main .endnote{font:13px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--article-muted)}
-main .article-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:38px;align-items:start}
-main .content{min-width:0}
+main .article-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+main .article-layout>.toc{grid-column:1;grid-row:1;position:static;width:100%;margin:0 0 4px}
+main .article-layout>article,main .article-layout>.content{grid-column:1;grid-row:2;min-width:0}
 main .content h2{margin-top:44px}
 main .content p{margin-bottom:19px}
-main .content .toc{position:sticky;top:20px}
+main .content .toc{position:static}
 main .reading-tools{margin:0 0 26px;padding:18px 22px;background:#fff;border:1px solid var(--article-line);border-radius:10px}
 main .reading-tools summary{cursor:pointer;color:#80532e}
 main .reading-tools ol{columns:2;margin:13px 0 0;padding-left:22px}

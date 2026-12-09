@@ -1,0 +1,42 @@
+/* Shared article presentation: one consistent reading experience across every article. */
+:root{--article-ink:#18232d;--article-muted:#5e6c78;--article-paper:#f7f6f2;--article-card:#fff;--article-line:#e4e5e3;--article-accent:#93663e;--article-navy:#172b3a}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{background:var(--article-paper);color:var(--article-ink);font-family:Georgia,"Times New Roman",serif;line-height:1.8}
+body>header.hero,.hero{background:linear-gradient(135deg,#172b3a 0%,#263f50 100%);color:#fff;padding:clamp(48px,7vw,76px) 24px clamp(44px,6vw,68px);border-bottom:5px solid #a77b4e}
+.hero .wrap{width:min(100%,1040px);margin-inline:auto}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.2rem,5.8vw,4.15rem);line-height:1.1;letter-spacing:-.025em;max-width:900px;margin:18px 0 16px;color:#fff}
+.hero .subtitle,.hero p{font:clamp(15px,1.7vw,18px)/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#dbe3e8;max-width:790px}
+.hero .eyebrow{font:750 11px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d8bd9b}
+.hero .meta{font:12px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#c3cdd3;margin-top:22px}
+main{width:min(100% - 48px,1000px);max-width:1000px;margin:42px auto 76px;padding:0}
+main .intro,main .toc,main .callout,main .note{background:var(--article-card);border:1px solid var(--article-line);border-radius:10px;padding:24px 28px;margin:0 0 26px}
+main .callout,main .note{background:#f0ece5;border-left:4px solid var(--article-accent);border-radius:5px;font:15px/1.75 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main .toc h2,main .reading-tools summary{font:700 18px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#253746;margin:0 0 13px}
+main .toc ol{columns:2;column-gap:38px;padding-left:22px;margin:0}
+main .toc li{break-inside:avoid;font:13px/1.75 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:3px 0}
+main .toc a,main .reading-tools a{color:#80532e;text-decoration:underline;text-underline-offset:3px}
+main .toc a:hover,main .reading-tools a:hover{color:#a16d37}
+main p{line-height:1.85;margin:0 0 19px}
+main h2{font:400 clamp(1.55rem,3vw,2rem)/1.25 Georgia,"Times New Roman",serif;letter-spacing:-.012em;color:#253746;margin:48px 0 15px;scroll-margin-top:24px}
+main h3{font:700 1.08rem/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#344454;margin:27px 0 9px;scroll-margin-top:24px}
+main ul,main ol{padding-left:25px;margin:10px 0 23px}
+main li{margin:6px 0}
+main blockquote{margin:24px 0;padding:10px 22px;border-left:3px solid #a77b4e;color:#48545d;background:#f0ece5}
+main figure{max-width:100%}
+main img{max-width:100%;height:auto}
+main .refs{border-top:1px solid var(--article-line);margin-top:52px;padding-top:22px}
+main .refs li{font:14px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:8px 0}
+main .endnote{font:13px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--article-muted)}
+main .article-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:38px;align-items:start}
+main .content{min-width:0}
+main .content h2{margin-top:44px}
+main .content p{margin-bottom:19px}
+main .content .toc{position:sticky;top:20px}
+main .reading-tools{margin:0 0 26px;padding:18px 22px;background:#fff;border:1px solid var(--article-line);border-radius:10px}
+main .reading-tools summary{cursor:pointer;color:#80532e}
+main .reading-tools ol{columns:2;margin:13px 0 0;padding-left:22px}
+main .reading-tools li{break-inside:avoid;margin:5px 0;font:13px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+footer{background:var(--article-navy);color:#d1d9de;text-align:center;padding:30px 20px;font:13px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+footer a{color:#d8bd9b}
+a:focus-visible,button:focus-visible{outline:3px solid #bd8b56;outline-offset:3px}
+@media(max-width:760px){main{width:min(100% - 34px,1000px);margin:30px auto 56px}main .article-layout{grid-template-columns:1fr;gap:22px}main .content .toc{position:static}main .toc ol,main .reading-tools ol{columns:1}main .intro,main .toc,main .callout,main .note{padding:19px 20px}main h2{margin-top:39px}.hero{padding:50px 20px 46px}}

@@ -101,7 +101,8 @@ function init(){
   if(!anchor)return;
   const ref=(anchor.getAttribute('data-verse')||anchor.textContent||'').trim();
   if(!ref)return;
-  if(anchor.hasAttribute('data-verse')||new RegExp('^'+book+'\\\\s+\\\\d','i').test(ref)){
+  const match=refPattern.exec(ref); refPattern.lastIndex=0;
+  if(anchor.hasAttribute('data-verse')||(match&&match.index===0&&match[0].length===ref.length)){
    event.preventDefault();
    openPassage(ref);
   }

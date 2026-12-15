@@ -74,7 +74,7 @@ function addNewsletterSignup(){
  const style=document.createElement('style');
  style.textContent='.article-newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);gap:28px;align-items:center;margin:48px 0 28px;padding:27px 29px;background:#172b3a;color:#fff;border-radius:12px;border-bottom:4px solid #a77b4e}.article-newsletter .newsletter-kicker{display:block;margin-bottom:9px;color:#d8bd9b;font:750 10px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.article-newsletter h2{margin:0 0 10px;color:#fff;font:400 clamp(1.45rem,3vw,1.9rem)/1.2 Georgia,serif}.article-newsletter-copy p{margin:0;color:#dbe3e8;font:14px/1.7 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.article-newsletter-form label{display:block;margin-bottom:8px;color:#fff;font:600 12px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.article-newsletter-fields{display:flex;gap:8px}.article-newsletter-fields input[type=email]{min-width:0;flex:1;padding:12px;border:1px solid #71818d;border-radius:5px;background:#fff;color:#18232d;font:14px system-ui,Arial,sans-serif}.article-newsletter-fields button{padding:11px 15px;border:0;border-radius:5px;background:#d8bd9b;color:#172b3a;font:700 13px system-ui,Arial,sans-serif;cursor:pointer}.article-newsletter-fields button:hover{background:#ead6bb}.article-newsletter-note{margin:9px 0 0;color:#c3cdd3;font:11px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.article-newsletter input:focus-visible,.article-newsletter button:focus-visible{outline:3px solid #d8bd9b;outline-offset:3px}@media(max-width:680px){.article-newsletter{grid-template-columns:1fr;gap:20px;padding:22px}.article-newsletter-fields{flex-direction:column}.article-newsletter-fields button{width:100%}}';
  /* Site-wide reader contrast: cover article-specific panels as well as shared components. */
- style.textContent+="
+ style.textContent+=`
  /* Light mode: enforce readable foregrounds even when individual articles contain legacy inline styles. */
  body:not(.reader-dark) main{color:#18232d!important}
  body:not(.reader-dark) main :is(p,li,blockquote,h2,h3,h4,h5,figcaption,dt,dd,small,strong,em,cite,label){color:#263746}
@@ -92,7 +92,7 @@ function addNewsletterSignup(){
  body.reader-dark main .prayer :is(h2,h3,p,li,strong,em){color:#f5f3ed!important}
  body.reader-dark main :is(.response,.callout,.note,blockquote){background:#26333d!important;color:#dce4e9!important}
  body.reader-dark main :is(.refs,.questions){border-color:#40515e!important}
- ";
+ `;;
  document.head.append(style);
 }
 addNewsletterSignup();

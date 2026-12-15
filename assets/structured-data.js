@@ -9,14 +9,14 @@ const description=(document.querySelector('meta[name="description"]')?.content||
 const orgId=origin+'/#organization';
 const siteId=origin+'/#website';
 const nodes=[
- {'@type':'Organization','@id':orgId,'name':'Biblical Christian','url':origin+'/'},
+ {'@type':'Organization','@id':orgId,'name':'Biblical Christian','url':origin+'/','founder':{'@id':origin+'/author/francis-ezeani.html#person'}},
  {'@type':'WebSite','@id':siteId,'url':origin+'/','name':'Biblical Christian','publisher':{'@id':orgId},'inLanguage':'en'}
 ];
 const path=new URL(url).pathname;
 if(path.startsWith('/articles/')){
  const eyebrow=document.querySelector('.eyebrow');
  const section=eyebrow?eyebrow.textContent.trim().split(/[·|]/)[0].trim():undefined;
- const article={'@type':'Article','@id':url+'#article','mainEntityOfPage':{'@type':'WebPage','@id':url},'headline':title,'description':description,'url':url,'inLanguage':'en','author':{'@id':orgId},'publisher':{'@id':orgId},'isPartOf':{'@id':siteId}};
+ const article={'@type':'Article','@id':url+'#article','mainEntityOfPage':{'@type':'WebPage','@id':url},'headline':title,'description':description,'url':url,'inLanguage':'en','author':{'@id':origin+'/author/francis-ezeani.html#person','@type':'Person','name':'Francis Ezeani','url':origin+'/author/francis-ezeani.html'},'publisher':{'@id':orgId},'isPartOf':{'@id':siteId}};
  if(section)article.articleSection=section;
  nodes.push(article);
 }

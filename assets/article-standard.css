@@ -41,3 +41,8 @@ footer{background:var(--article-navy);color:#d1d9de;text-align:center;padding:30
 footer a{color:#d8bd9b}
 a:focus-visible,button:focus-visible{outline:3px solid #bd8b56;outline-offset:3px}
 @media(max-width:760px){main{width:min(100% - 34px,1000px);margin:30px auto 56px}main .article-layout{grid-template-columns:1fr;gap:22px}main .content .toc{position:static}main .toc ol,main .reading-tools ol{columns:1}main .intro,main .toc,main .callout,main .note{padding:19px 20px}main h2{margin-top:39px}.hero{padding:50px 20px 46px}}
+
+/* Consistent author attribution on article pages. */
+.author-byline{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:center;margin-top:15px;font:12px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#d2dce2}
+.author-byline a{color:#e2c49e;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.author-byline span+span{color:#b9c6ce}

@@ -1,5 +1,5 @@
 (function(){
-  const cacheKey='bc-article-card-meta-v2';
+  const cacheKey='bc-article-card-meta-v3';
   let cache={};try{cache=JSON.parse(sessionStorage.getItem(cacheKey)||'{}')}catch(_){}
   const cards=[...document.querySelectorAll('a[href*="/articles/"]')].filter(a=>a.querySelector('h2,h3')||a.classList.contains('text-link'));
   const style=document.createElement('style');

@@ -50,6 +50,7 @@
 (function(){
  const q=document.getElementById('q'),category=document.getElementById('category'),out=document.getElementById('results'),status=document.getElementById('status');
  const library=Array.isArray(window.LIBRARY)?window.LIBRARY:[];
+ q.value=new URLSearchParams(window.location.search).get("q")||"";
  [...new Set(library.map(a=>a.category))].sort().forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;category.append(option)});
  const words=value=>value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g)||[];
  function distance(a,b){if(Math.abs(a.length-b.length)>1)return 2;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=row;}return prev[b.length]}

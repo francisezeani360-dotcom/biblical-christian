@@ -91,9 +91,72 @@ function linkReferences(root){
   frag.append(document.createTextNode(value.slice(last)));node.parentNode.replaceChild(frag,node);
  });
 }
+
+function setupHoverPopovers(){
+ const style=document.createElement('style');
+ style.textContent='.scripture-preview{position:fixed;z-index:10001;width:min(390px,calc(100vw - 28px));max-height:min(330px,55vh);overflow:auto;padding:15px 17px;background:#fffefa;color:#253746;border:1px solid #cdbb9d;border-top:3px solid #a77b4e;box-shadow:0 12px 34px #14233335;border-radius:7px;font:14px/1.65 Georgia,serif}.scripture-preview[hidden]{display:none}.scripture-preview-title{margin:0 0 8px;color:#806238;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}.scripture-preview p{margin:0 0 9px}.scripture-preview .preview-note{margin:8px 0 0;color:#78818a;font:10px/1.5 system-ui,sans-serif}.scripture-link{cursor:pointer}.scripture-link:focus-visible{outline:2px solid #a77b4e;outline-offset:3px}';
+ document.head.append(style);
+ const preview=document.createElement('div');preview.className='scripture-preview';preview.hidden=true;preview.setAttribute('role','tooltip');preview.id='scripture-preview-popover';document.body.append(preview);
+ const cache=new Map();let timer=null,active=null,controller=null;
+ function place(anchor){
+  const rect=anchor.getBoundingClientRect(),width=Math.min(390,window.innerWidth-28);
+  const left=Math.max(14,Math.min(rect.left,window.innerWidth-width-14));
+  preview.style.left=left+'px';preview.style.top='0px';preview.style.width=width+'px';
+  const height=preview.offsetHeight;
+  let top=rect.bottom+9;
+  if(top+height>window.innerHeight-12)top=Math.max(12,rect.top-height-9);
+  preview.style.top=top+'px';
+ }
+ function hide(){
+  clearTimeout(timer);preview.hidden=true;active=null;
+  if(controller){controller.abort();controller=null}
+ }
+ function scheduleHide(){clearTimeout(timer);timer=setTimeout(()=>{if(!preview.matches(':hover'))hide()},180)}
+ function show(anchor){
+  clearTimeout(timer);active=anchor;
+  const ref=anchor.getAttribute('data-verse')||anchor.textContent.trim();
+  preview.replaceChildren();
+  const heading=document.createElement('div');heading.className='scripture-preview-title';heading.textContent=ref;
+  const body=document.createElement('div');body.textContent='Loading ESV text…';
+  preview.append(heading,body);preview.hidden=false;anchor.setAttribute('aria-describedby',preview.id);place(anchor);
+  if(cache.has(normalize(ref))){render(cache.get(normalize(ref)));return}
+  if(controller)controller.abort();controller=new AbortController();const current=controller;
+  fetch('https://biblical-christian-esv.onrender.com/api/passage?reference='+encodeURIComponent(normalize(ref)),{signal:current.signal})
+   .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Passage unavailable');return data})
+   .then(data=>{if(active!==anchor||controller!==current)return;cache.set(normalize(ref),data);render(data)})
+   .catch(error=>{if(error.name==='AbortError'||active!==anchor)return;body.textContent='The passage preview could not be loaded. Select the reference to try again.'});
+  function render(data){
+   if(active!==anchor)return;
+   const passages=data.passages||[];
+   body.replaceChildren(...passages.map(text=>{const p=document.createElement('p');p.textContent=text.trim();return p}));
+   const note=document.createElement('p');note.className='preview-note';note.textContent='English Standard Version (ESV) · Select the reference for the full passage.';body.append(note);
+   place(anchor);
+  }
+ }
+ document.addEventListener('pointerover',event=>{
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+  const anchor=event.target.closest('.scripture-link');if(!anchor||anchor===active)return;
+  if(event.relatedTarget&&anchor.contains(event.relatedTarget))return;
+  timer=setTimeout(()=>show(anchor),220);
+ });
+ document.addEventListener('pointerout',event=>{
+  const anchor=event.target.closest('.scripture-link');if(!anchor)return;
+  if(event.relatedTarget&&(anchor.contains(event.relatedTarget)||preview.contains(event.relatedTarget)))return;
+  scheduleHide();
+ });
+ preview.addEventListener('pointerenter',()=>clearTimeout(timer));
+ preview.addEventListener('pointerleave',scheduleHide);
+ document.addEventListener('focusin',event=>{const anchor=event.target.closest('.scripture-link');if(anchor)show(anchor)});
+ document.addEventListener('focusout',event=>{if(event.target.closest('.scripture-link'))scheduleHide()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')hide()});
+ window.addEventListener('scroll',()=>{if(active)place(active)},{passive:true});
+ window.addEventListener('resize',()=>{if(active)place(active)});
+}
+
 function init(){
  if(!document.body)return;
  window.__scripturePopup=makeModal();
+ setupHoverPopovers();
  window.openScripturePassage=openPassage;
  linkReferences(document.body);
  document.addEventListener('click',event=>{

@@ -90,6 +90,43 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (req.method === 'POST' && url.pathname === '/api/question') {
+    if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) return send(res, 503, { error: 'The question service is not configured yet. Please try again later.' });
+    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').toString().split(',')[0].trim();
+    const now = Date.now();
+    const recent = (contactRate.get('question:' + ip) || []).filter(t => now - t < 60 * 60 * 1000);
+    if (recent.length >= 3) return send(res, 429, { error: 'Too many questions have been sent. Please wait before trying again.' });
+    try {
+      let raw = '';
+      for await (const chunk of req) { raw += chunk; if (raw.length > 6000) return send(res, 413, { error: 'Your question is too long. Please shorten it and try again.' }); }
+      const body = JSON.parse(raw || '{}');
+      if (body.website) return send(res, 200, { ok: true });
+      const name = String(body.name || 'Not provided').trim().slice(0, 100);
+      const email = String(body.email || '').trim().slice(0, 254);
+      const question = String(body.question || '').trim().slice(0, 1200);
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || question.length < 12) return send(res, 400, { error: 'Please provide a valid email address and a question of at least 12 characters.' });
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: 'Biblical Christian <onboarding@resend.dev>',
+          to: [CONTACT_TO_EMAIL],
+          reply_to: email,
+          subject: '[Biblical Christian] New reader question',
+          text: 'A reader has submitted a question for consideration as a future study.\n\nName: ' + name + '\nEmail: ' + email + '\n\nQuestion:\n' + question + '\n\nReply to this email to contact the reader.'
+        }),
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!response.ok) { console.error('Question email provider error:', response.status); return send(res, 502, { error: 'Your question could not be submitted right now. Please try again later.' }); }
+      contactRate.set('question:' + ip, [...recent, now]);
+      return send(res, 200, { ok: true, message: 'Thank you. Your question has been received for consideration. If we publish a study addressing it, we may contact you at the email address provided.' });
+    } catch (error) {
+      if (error instanceof SyntaxError) return send(res, 400, { error: 'Please submit a valid question.' });
+      console.error('Question service request failed:', error.name || 'Error');
+      return send(res, 502, { error: 'The question service is temporarily unavailable. Please try again.' });
+    }
+  }
+
   if (req.method !== 'GET' || url.pathname !== '/api/passage') {
     return send(res, 404, { error: 'Not found.' });
   }

@@ -10,7 +10,6 @@
     if(!value)value=doc.querySelector('time[datetime]')?.getAttribute('datetime');
     if(!value){for(const node of doc.querySelectorAll('script[type="application/ld+json"]')){try{const data=JSON.parse(node.textContent);const items=Array.isArray(data)?data:[data];const found=items.map(x=>x.datePublished||x['@graph']?.find(y=>y.datePublished)?.datePublished).find(Boolean);if(found){value=found;break}}catch(_){}}}
     if(!value)return null;
-    if(!value)return null;
     const date=new Date(value);return Number.isNaN(date.getTime())?null:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(date);
   }
   function wordCount(doc){

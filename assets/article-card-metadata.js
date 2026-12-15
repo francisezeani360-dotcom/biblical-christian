@@ -48,11 +48,13 @@
   "/articles/did-jesus-establish-roman-catholic-church-apostolic-succession.html": "2026-11-26",
   "/articles/peter-the-popes-and-the-papacy.html": "2026-12-05",
   "/articles/faith-works-justification-rome.html": "2026-12-14"
-};\n  function getDate(doc,url){
+};
+  function getDate(doc,url){
     let value=doc.querySelector('meta[property="article:published_time"],meta[name="date"],meta[name="datePublished"],meta[itemprop="datePublished"]')?.content;
     if(!value)value=doc.querySelector('time[datetime]')?.getAttribute('datetime');
     if(!value){for(const node of doc.querySelectorAll('script[type="application/ld+json"]')){try{const data=JSON.parse(node.textContent);const items=Array.isArray(data)?data:[data];const found=items.map(x=>x.datePublished||x['@graph']?.find(y=>y.datePublished)?.datePublished).find(Boolean);if(found){value=found;break}}catch(_){}}}
-    if(!value)value=editorialDates[url]||null;\n    if(!value)return null;
+    if(!value)value=editorialDates[url]||null;
+    if(!value)return null;
     const date=new Date(value);return Number.isNaN(date.getTime())?null:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(date);
   }
   function wordCount(doc){

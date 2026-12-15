@@ -1,5 +1,5 @@
 (function(){
-  const cacheKey='bc-article-card-meta-v2';
+  const cacheKey='bc-article-card-meta-v3';
   let cache={};try{cache=JSON.parse(sessionStorage.getItem(cacheKey)||'{}')}catch(_){}
   const cards=[...document.querySelectorAll('a[href*="/articles/"]')].filter(a=>a.querySelector('h2,h3')||a.classList.contains('text-link'));
   const style=document.createElement('style');
@@ -43,11 +43,11 @@
   "/articles/do-the-gospels-contradict-each-other.html": "2026-10-12",
   "/articles/does-archaeology-confirm-the-new-testament.html": "2026-10-21",
   "/articles/can-we-really-know-what-jesus-said-and-did.html": "2026-10-30",
-  "/articles/is-roman-catholicism-biblical.html": "2026-11-08",
-  "/articles/bible-tradition-authority-church.html": "2026-11-17",
-  "/articles/did-jesus-establish-roman-catholic-church-apostolic-succession.html": "2026-11-26",
-  "/articles/peter-the-popes-and-the-papacy.html": "2026-12-05",
-  "/articles/faith-works-justification-rome.html": "2026-12-14"
+  "/articles/is-roman-catholicism-biblical.html": "2026-12-09",
+  "/articles/bible-tradition-authority-church.html": "2026-12-10",
+  "/articles/did-jesus-establish-roman-catholic-church-apostolic-succession.html": "2026-12-11",
+  "/articles/peter-the-popes-and-the-papacy.html": "2026-12-13",
+  "/articles/faith-works-justification-rome.html": "2026-12-15"
 };
   function getDate(doc,url){
     let value=doc.querySelector('meta[property="article:published_time"],meta[name="date"],meta[name="datePublished"],meta[itemprop="datePublished"]')?.content;

@@ -3,7 +3,7 @@
  if(!hero||hero.querySelector('.author-byline'))return;
  const line=document.createElement('div');
  line.className='author-byline';
- line.innerHTML='<span>By <a href="/author/francis-ezeani.html">Francis Ezeani</a></span><span>Founder &amp; Principal Author, Biblical Christian</span>';
+ line.innerHTML='<span>By <a href="/author/francis-ezeani.html">Francis Ezeani</a></span><span>Founder &amp; Author, Biblical Christian</span>';
  const meta=hero.querySelector('.meta');
  if(meta)meta.insertAdjacentElement('afterend',line);
  else {const subtitle=hero.querySelector('.subtitle');if(subtitle)subtitle.insertAdjacentElement('afterend',line);else hero.append(line);}

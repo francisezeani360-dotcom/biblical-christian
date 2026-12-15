@@ -76,4 +76,40 @@ function addNewsletterSignup(){
  document.head.append(style);
 }
 addNewsletterSignup();
+
+function addReaderSettings(){
+ const main=document.querySelector('main');
+ if(!main||document.querySelector('.reader-settings'))return;
+ const bar=document.createElement('section');
+ bar.className='reader-settings';
+ bar.setAttribute('aria-label','Reader settings');
+ bar.innerHTML='<span class="reader-settings-title">Reader settings</span><div class="reader-settings-controls"><button type="button" class="reader-dark-toggle" aria-pressed="false">Dark mode</button><div class="reader-font-controls" aria-label="Text size"><span>Text size</span><button type="button" class="reader-font-down" aria-label="Decrease text size">A−</button><button type="button" class="reader-font-up" aria-label="Increase text size">A+</button></div><button type="button" class="reader-reset">Reset</button></div><span class="reader-settings-status" role="status" aria-live="polite"></span>';
+ main.insertBefore(bar,main.firstElementChild);
+ const dark=bar.querySelector('.reader-dark-toggle');
+ const down=bar.querySelector('.reader-font-down');
+ const up=bar.querySelector('.reader-font-up');
+ const reset=bar.querySelector('.reader-reset');
+ const status=bar.querySelector('.reader-settings-status');
+ const defaults={dark:false,size:17};
+ let prefs={...defaults};
+ try{const saved=JSON.parse(localStorage.getItem('bc-reader-settings')||'null');if(saved&&typeof saved==='object'){prefs.dark=saved.dark===true;prefs.size=Math.min(22,Math.max(15,Number(saved.size)||defaults.size));}}catch(e){}
+ const save=()=>{try{localStorage.setItem('bc-reader-settings',JSON.stringify(prefs));}catch(e){}};
+ const apply=(message)=>{
+  document.body.classList.toggle('reader-dark',prefs.dark);
+  document.documentElement.style.setProperty('--reader-font-size',prefs.size+'px');
+  dark.setAttribute('aria-pressed',String(prefs.dark));
+  dark.textContent=prefs.dark?'Light mode':'Dark mode';
+  status.textContent=message||'';
+ };
+ dark.addEventListener('click',()=>{prefs.dark=!prefs.dark;save();apply(prefs.dark?'Dark reading mode enabled.':'Light reading mode enabled.');});
+ down.addEventListener('click',()=>{prefs.size=Math.max(15,prefs.size-1);save();apply('Text size: '+prefs.size+' pixels.');});
+ up.addEventListener('click',()=>{prefs.size=Math.min(22,prefs.size+1);save();apply('Text size: '+prefs.size+' pixels.');});
+ reset.addEventListener('click',()=>{prefs={...defaults};save();apply('Reader settings reset.');});
+ apply();
+ const style=document.createElement('style');
+ style.textContent='.reader-settings{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 25px;padding:13px 16px;background:#fff;border:1px solid #e1e3e3;border-radius:9px;font:13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.reader-settings-title{font-weight:750;color:#253746}.reader-settings-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.reader-settings button{border:1px solid #cfd4d7;border-radius:6px;background:#f7f6f2;color:#253746;padding:7px 11px;font:650 12px system-ui,-apple-system,Segoe UI,Arial,sans-serif;cursor:pointer}.reader-settings button:hover{border-color:#93663e;color:#80532e}.reader-font-controls{display:flex;align-items:center;gap:5px}.reader-font-controls>span{margin-right:3px;color:#5e6c78}.reader-settings-status{flex-basis:100%;font-size:11px;color:#5e6c78}.reader-settings button:focus-visible{outline:3px solid #bd8b56;outline-offset:2px}body main p,body main li,body main blockquote,body main .verse{font-size:var(--reader-font-size,17px)}body.reader-dark{background:#111a22;color:#e4e8eb}body.reader-dark main{color:#e4e8eb}body.reader-dark main .intro,body.reader-dark main .toc,body.reader-dark main .callout,body.reader-dark main .note,body.reader-dark main .reading-tools,body.reader-dark main .reader-settings{background:#1c2934;border-color:#354552;color:#e4e8eb}body.reader-dark main h2,body.reader-dark main h3,body.reader-dark main .reader-settings-title{color:#edf1f4}body.reader-dark main p,body.reader-dark main li,body.reader-dark main blockquote,body.reader-dark main .endnote{color:#d6dee4}body.reader-dark main a{color:#e0bd91}body.reader-dark main blockquote,body.reader-dark main .callout,body.reader-dark main .note{background:#26333d;border-left-color:#b18a5e}body.reader-dark main .verse{background:#263743;border-left-color:#8da5b4;color:#e5edf2}body.reader-dark main .verse cite{color:#bdcbd4}body.reader-dark main .reader-settings button{background:#263743;border-color:#52616d;color:#edf1f4}body.reader-dark main .reader-settings-status,body.reader-dark main .reader-font-controls>span{color:#bdcbd4}@media(max-width:600px){.reader-settings{align-items:flex-start}.reader-settings-controls{width:100%;gap:6px}.reader-settings button{padding:8px 10px}}';
+ document.head.append(style);
+}
+addReaderSettings();
+
 })();

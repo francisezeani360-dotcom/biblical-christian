@@ -1,5 +1,5 @@
 /* Shared site navigation and footer */
-:root{--bc-navy:#142333;--bc-navy2:#1c3042;--bc-gold:#bd9860;--bc-cream:#f6f3ec}
+:root{--bc-navy:#142333;--bc-navy2:#1c3042;--bc-gold:#bd9860}
 .bc-site-header{position:relative;z-index:30;background:var(--bc-navy);color:#fff;border-bottom:1px solid #ffffff20}
 .bc-shell{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .bc-nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:26px}

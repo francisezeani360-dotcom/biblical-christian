@@ -25,12 +25,13 @@
 @media(max-width:620px){.search-tools{grid-template-columns:1fr}.search-box,.category-filter{padding:14px}}
 </style>
 <meta property="og:image" content="https://biblical-christian.onrender.com/assets/social/search.png">
+<link rel="stylesheet" href="/assets/site-chrome.css">
 </head>
 <body>
-<header class="site-head">
-<a class="brand" href="/">✦ Biblical Christian</a>
-<nav aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About</a><a href="/resources.html">Resources</a><a href="/scripture-index.html">Scripture index</a><a href="/contact.html">Contact</a></nav>
-</header>
+<header class="bc-site-header"><div class="bc-shell bc-nav">
+<a class="bc-brand" href="/" aria-label="Biblical Christian home"><img src="/assets/brand/biblical-christian-logo.png" alt="" width="320" height="85"><span><strong>Biblical Christian</strong><small>Rooted in Scripture · Grounded in truth</small></span></a>
+<nav aria-label="Main navigation"><a href="/start-here.html">Start here</a><a href="/#articles">Articles</a><a href="/#subjects">Study topics</a><a href="/search.html">Search</a><a href="/resources.html">Resources</a><details><summary>About</summary><div class="bc-menu"><a href="/about.html">What we believe</a><a href="/author/francis-ezeani.html">Author</a><a href="/contact.html">Contact</a></div></details></nav>
+</div></header>
 <main class="reading">
 <p class="eyebrow">Find a subject</p>
 <h1>Search the library</h1>
@@ -44,7 +45,7 @@
 <p id="status" class="muted" aria-live="polite">Loading the published library…</p>
 <div id="results" class="results" aria-live="polite"></div>
 </main>
-<footer>Rooted in Scripture. Grounded in truth. · <a href="/scripture-index.html">Scripture index</a> · <a href="/contact.html">Contact</a></footer>
+<footer class="bc-site-footer"><div class="bc-shell"><a class="bc-footer-brand" href="/">Biblical Christian</a><nav aria-label="Footer navigation"><a href="/start-here.html">Start here</a><a href="/about.html">What we believe</a><a href="/author/francis-ezeani.html">Author</a><a href="/search.html">Search</a><a href="/scripture-index.html">Scripture index</a><a href="/resources.html">Resources</a><a href="/contact.html">Contact</a></nav><div class="bc-footer-bottom"><span>Rooted in Scripture. Grounded in truth.</span><span>© <span id="year">2026</span> Biblical Christian</span></div></div></footer>
 <script src="/assets/library.js"></script>
 <script>
 (function(){

@@ -6,7 +6,14 @@ if(!document.querySelector('.bc-site-header')){
  header.innerHTML='<div class="bc-shell bc-nav"><a class="bc-brand" href="/" aria-label="Biblical Christian home"><span><strong>Biblical Christian</strong><small>Rooted in Scripture · Grounded in truth</small></span></a><nav aria-label="Main navigation"><a href="/start-here.html">Start here</a><a href="/#articles">Articles</a><a href="/#subjects">Study topics</a><a href="/search.html">Search</a><a href="/resources.html">Resources</a><details><summary>About</summary><div class="bc-menu"><a href="/about.html">What we believe</a><a href="/author/francis-ezeani.html">Author</a><a href="/contact.html">Contact</a></div></details></nav></div>';
  const hero=document.querySelector('header.hero');if(hero)hero.insertAdjacentElement('beforebegin',header);else document.body.insertBefore(header,document.body.firstChild);
 }
-const toc=document.querySelector('.toc');if(toc){toc.setAttribute('aria-label','Article contents');toc.classList.add('article-contents')}const foot=document.querySelector('footer');if(foot&&!foot.querySelector('.site-links')){const nav=document.createElement('p');nav.className='site-links';nav.innerHTML='<a href="/">Home</a> · <a href="/search.html">Search</a> · <a href="/scripture-index.html">Scripture index</a> · <a href="/resources.html">Study resources</a> · <a href="/about.html">About &amp; beliefs</a> · <a href="/scripture-copyright.html">Scripture copyright</a>';foot.append(nav)}function addAuthorByline(){
+const toc=document.querySelector('.toc');if(toc){toc.setAttribute('aria-label','Article contents');toc.classList.add('article-contents')}
+/* Use the same footer as the homepage and secondary pages. */
+const foot=document.querySelector('footer');
+if(foot&&!foot.classList.contains('bc-site-footer')){
+ const shared=document.createElement('footer');shared.className='bc-site-footer';
+ shared.innerHTML='<div class="bc-shell"><a class="bc-footer-brand" href="/">Biblical Christian</a><nav aria-label="Footer navigation"><a href="/start-here.html">Start here</a><a href="/about.html">What we believe</a><a href="/author/francis-ezeani.html">Author</a><a href="/search.html">Search</a><a href="/scripture-index.html">Scripture index</a><a href="/resources.html">Resources</a><a href="/contact.html">Contact</a><a href="/scripture-copyright.html">Scripture copyright</a></nav><div class="bc-footer-bottom"><span>Rooted in Scripture. Grounded in truth.</span><span>© <span class="bc-current-year">2026</span> Biblical Christian · <a href="#top" class="bc-back-top">Back to top ↑</a></span></div></div>';
+ foot.replaceWith(shared);shared.querySelector('.bc-current-year').textContent=new Date().getFullYear();
+}function addAuthorByline(){
  const hero=document.querySelector('.hero');
  if(!hero||hero.querySelector('.author-byline'))return;
  const line=document.createElement('div');

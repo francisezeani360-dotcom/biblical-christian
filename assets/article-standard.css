@@ -46,3 +46,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #bd8b56;outline-offset:3p
 .author-byline{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:center;margin-top:15px;font:12px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#d2dce2}
 .author-byline a{color:#e2c49e;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .author-byline span+span{color:#b9c6ce}
+
+
+/* Article reading experience: visible contents, calm hierarchy and responsive long-form details. */
+main .intro{border-top:3px solid #a77b4e;box-shadow:0 8px 24px rgba(23,43,58,.035)}
+main .toc.article-contents{border-top:3px solid #172b3a;box-shadow:0 8px 24px rgba(23,43,58,.035)}
+main .toc.article-contents h2{display:flex;align-items:center;gap:12px}
+main .toc.article-contents h2:after{content:"";height:1px;flex:1;background:var(--article-line)}
+main .toc.article-contents ol{padding-left:24px}
+main .toc.article-contents li{padding:2px 0 2px 3px;color:#8b765b}
+main .toc.article-contents li::marker{color:#a77b4e;font-weight:700}
+main .toc.article-contents a{color:#62482f;text-decoration:none;border-bottom:1px solid transparent}
+main .toc.article-contents a:hover{color:#986a36;border-color:#c6a77e}
+main .verse,main .scripture-box{background:#edf1f2;border-left:3px solid #8b9ba5;padding:18px 22px;margin:25px 0;color:#263746}
+main .verse cite,main .scripture-box cite{display:block;margin-top:8px;font:12px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#5e6c78;font-style:normal}
+main table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font:14px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main th,main td{padding:10px 13px;border:1px solid var(--article-line);text-align:left;vertical-align:top}
+main th{background:#edf0f1;color:#263746}
+main figure{margin:30px auto}
+main figcaption{margin-top:9px;color:var(--article-muted);font:12px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center}
+main .refs a{overflow-wrap:anywhere}
+@media(max-width:760px){main .toc.article-contents ol{columns:1}main .toc.article-contents li{padding:3px 0}}

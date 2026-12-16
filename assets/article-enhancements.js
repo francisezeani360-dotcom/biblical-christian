@@ -1,4 +1,12 @@
-(function(){const main=document.querySelector('main');if(!main)return;const toc=document.querySelector('.toc');if(toc){toc.setAttribute('aria-label','Article contents');toc.classList.add('article-contents')}const foot=document.querySelector('footer');if(foot&&!foot.querySelector('.site-links')){const nav=document.createElement('p');nav.className='site-links';nav.innerHTML='<a href="/">Home</a> · <a href="/search.html">Search</a> · <a href="/scripture-index.html">Scripture index</a> · <a href="/resources.html">Study resources</a> · <a href="/about.html">About &amp; beliefs</a> · <a href="/scripture-copyright.html">Scripture copyright</a>';foot.append(nav)}function addAuthorByline(){
+(function(){const main=document.querySelector('main');if(!main)return;
+/* Shared site navigation: keep the article's own title banner directly beneath it. */
+if(!document.querySelector('.bc-site-header')){
+ const chrome=document.createElement('link');chrome.rel='stylesheet';chrome.href='/assets/site-chrome.css';document.head.append(chrome);
+ const header=document.createElement('header');header.className='bc-site-header';
+ header.innerHTML='<div class="bc-shell bc-nav"><a class="bc-brand" href="/" aria-label="Biblical Christian home"><span><strong>Biblical Christian</strong><small>Rooted in Scripture · Grounded in truth</small></span></a><nav aria-label="Main navigation"><a href="/start-here.html">Start here</a><a href="/#articles">Articles</a><a href="/#subjects">Study topics</a><a href="/search.html">Search</a><a href="/resources.html">Resources</a><details><summary>About</summary><div class="bc-menu"><a href="/about.html">What we believe</a><a href="/author/francis-ezeani.html">Author</a><a href="/contact.html">Contact</a></div></details></nav></div>';
+ const hero=document.querySelector('header.hero');if(hero)hero.insertAdjacentElement('beforebegin',header);else document.body.insertBefore(header,document.body.firstChild);
+}
+const toc=document.querySelector('.toc');if(toc){toc.setAttribute('aria-label','Article contents');toc.classList.add('article-contents')}const foot=document.querySelector('footer');if(foot&&!foot.querySelector('.site-links')){const nav=document.createElement('p');nav.className='site-links';nav.innerHTML='<a href="/">Home</a> · <a href="/search.html">Search</a> · <a href="/scripture-index.html">Scripture index</a> · <a href="/resources.html">Study resources</a> · <a href="/about.html">About &amp; beliefs</a> · <a href="/scripture-copyright.html">Scripture copyright</a>';foot.append(nav)}function addAuthorByline(){
  const hero=document.querySelector('.hero');
  if(!hero||hero.querySelector('.author-byline'))return;
  const line=document.createElement('div');

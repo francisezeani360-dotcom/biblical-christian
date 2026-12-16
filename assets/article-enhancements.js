@@ -99,6 +99,16 @@ function addNewsletterSignup(){
  body:not(.reader-dark) main .prayer{background:#172b3a;color:#f5f3ed}
  body:not(.reader-dark) main .prayer :is(h2,h3,p,li,strong,em){color:#f5f3ed}
  body:not(.reader-dark) main a{color:#80532e}
+ /* Newsletter is a deliberately dark panel: protect its text from broad article colour rules. */
+ body main .article-newsletter,
+ body main .article-newsletter :is(.newsletter-kicker,h2,p,label,.article-newsletter-note){color:#f3f5f6!important}
+ body main .article-newsletter .newsletter-kicker{color:#e4c99f!important}
+ body main .article-newsletter h2{color:#fff!important}
+ body main .article-newsletter-copy p,
+ body main .article-newsletter-note{color:#dbe3e8!important}
+ body main .article-newsletter-form label{color:#f3f5f6!important}
+ body main .article-newsletter-fields input[type=email]{background:#fff!important;color:#18232d!important}
+ body main .article-newsletter-fields button{background:#d8bd9b!important;color:#172b3a!important}
  /* Dark mode: every common article panel receives a dark surface and matching text. */
  body.reader-dark main :is(.opening,.response,.intro,.toc,.callout,.note,.reading-tools,.reader-settings,.article-share,.article-navigation,.sequence-card,.related-card,.verse,pre,table){background:#1c2934!important;border-color:#40515e!important;color:#e4e8eb!important}
  body.reader-dark main :is(.opening,.response,.intro,.toc,.callout,.note,.reading-tools,.reader-settings,.article-share,.article-navigation,.sequence-card,.related-card,.verse,pre,table) :is(p,li,blockquote,h2,h3,h4,h5,figcaption,dt,dd,small,strong,em,cite,label){color:#dce4e9!important}

@@ -1,0 +1,21 @@
+/* Shared site navigation and footer */
+:root{--bc-navy:#142333;--bc-navy2:#1c3042;--bc-gold:#bd9860;--bc-cream:#f6f3ec}
+.bc-site-header{position:relative;z-index:30;background:var(--bc-navy);color:#fff;border-bottom:1px solid #ffffff20}
+.bc-shell{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.bc-nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.bc-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
+.bc-brand img{display:block;width:58px;height:auto;object-fit:contain}
+.bc-brand span{display:grid;gap:4px}.bc-brand strong{font:600 21px/1.1 Georgia,serif}.bc-brand small{font:700 9px/1.4 system-ui,sans-serif;letter-spacing:1.25px;text-transform:uppercase;color:#d3b27d;white-space:nowrap}
+.bc-nav nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 20px;font:13px/1.5 system-ui,sans-serif;color:#e1e5e9}
+.bc-nav nav>a,.bc-nav details summary{color:inherit;text-decoration:none;padding:8px 0}
+.bc-nav nav a:hover,.bc-nav details summary:hover{color:#e3c28c}
+.bc-nav details{position:relative}.bc-nav summary{list-style:none;cursor:pointer}.bc-nav summary::-webkit-details-marker{display:none}.bc-nav summary:after{content:"⌄";margin-left:6px;color:#d3b27d}
+.bc-menu{position:absolute;z-index:40;right:0;top:calc(100% + 8px);min-width:185px;padding:7px;background:var(--bc-navy2);border:1px solid #ffffff25;box-shadow:0 12px 28px #0004;display:grid;gap:2px}
+.bc-menu a{padding:10px 12px;color:#e1e5e9;text-decoration:none;white-space:nowrap}.bc-menu a:hover{background:#ffffff12}
+.bc-site-footer{background:var(--bc-navy);color:#cbd2dc;padding:32px 0;font:12px/1.7 system-ui,sans-serif}
+.bc-footer-brand{display:inline-block;color:#fff;font:22px Georgia,serif;margin-bottom:15px;text-decoration:none}
+.bc-site-footer nav{display:flex;flex-wrap:wrap;gap:8px 19px;padding:0 0 20px;border-bottom:1px solid #ffffff22}
+.bc-site-footer nav a{color:#d8dce2;text-decoration:none}.bc-site-footer nav a:hover{color:#e3c28c}
+.bc-footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:15px;color:#aebbc5}
+.bc-site-header a:focus-visible,.bc-site-header summary:focus-visible,.bc-site-footer a:focus-visible{outline:2px solid var(--bc-gold);outline-offset:4px}
+@media(max-width:700px){.bc-nav{align-items:flex-start;flex-direction:column;padding:14px 0;gap:12px}.bc-nav nav{justify-content:flex-start;gap:6px 15px}.bc-menu{left:0;right:auto}.bc-shell{width:calc(100% - 32px)}}

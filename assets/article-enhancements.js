@@ -152,3 +152,5 @@ function addReaderSettings(){
 addReaderSettings();
 
 })();
+/* Article publication and revision history, populated only where dates and notes are recorded. */
+(function(){if(document.querySelector('script[data-article-history-loader]'))return;const s=document.createElement('script');s.src='/assets/article-history.js';s.defer=true;s.dataset.articleHistoryLoader='true';document.head.append(s)})();
